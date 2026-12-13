@@ -10,15 +10,24 @@ public class IKController : MonoBehaviour
     public TwoBoneIKConstraint leftArmConstraint, rightArmConstraint;
     private float hipYaw;
     private float hipPitch;
+    private Quaternion startHipRotation;
 
     void Awake()
     {
+        startHipRotation = hipRotationTarget.localRotation;
         hipRotationConstraint = GetComponentInChildren<MultiRotationConstraint>();
 
         leftArmConstraint.weight = 0f;
         rightArmConstraint.weight = 0f;
     }
     public void RotateHips(float amount) => RotateHipsYaw(amount);
+
+    public void ResetHips()
+    {
+        hipYaw = 0f;
+        hipPitch = 0f;
+        hipRotationTarget.localRotation = startHipRotation;
+    }
 
     public void RotateHipsYaw(float amount)
     {

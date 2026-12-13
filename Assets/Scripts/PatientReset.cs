@@ -1,0 +1,79 @@
+using UnityEngine;
+
+public class PatientReset : MonoBehaviour
+{
+    [SerializeField] private BoneSelection boneSelection;
+    private Transform[] bones;
+    private Vector3[] startPositions;
+    private Quaternion[] startRotations;
+    private Rigidbody[] rigidbodies;
+    private ConfigurableJoint[] joints;
+    private JointDrive[] startDrives;
+    private Quaternion[] startJointRotations;
+    private SyncPhysicsObjects[] syncObjects;
+    private bool[] startSync;
+    private ConstraintTargetFollow[] targets;
+
+    void Awake()
+    {
+        bones = GetComponentsInChildren<Transform>(true);
+        startPositions = new Vector3[bones.Length];
+        startRotations = new Quaternion[bones.Length];
+        for(int i = 0; i < bones.Length; i++)
+        {
+            startPositions[i] = bones[i].localPosition;
+            startRotations[i] = bones[i].localRotation;
+        }
+
+        rigidbodies = GetComponentsInChildren<Rigidbody>(true);
+        joints = GetComponentsInChildren<ConfigurableJoint>(true);
+        startDrives = new JointDrive[joints.Length];
+        startJointRotations = new Quaternion[joints.Length];
+        for(int i = 0; i < joints.Length; i++)
+        {
+            startDrives[i] = joints[i].slerpDrive;
+            startJointRotations[i] = joints[i].targetRotation;
+        }
+
+        syncObjects = GetComponentsInChildren<SyncPhysicsObjects>(true);
+        startSync = new bool[syncObjects.Length];
+        for(int i = 0; i < syncObjects.Length; i++)
+            startSync[i] = syncObjects[i].syncAnimation;
+        targets = GetComponentsInChildren<ConstraintTargetFollow>(true);
+    }
+
+    public void ResetPatient()
+    {
+        boneSelection.ClearSelection();
+        foreach(var target in targets)
+            target.ResetTarget();
+
+        for(int i = 0; i < bones.Length; i++)
+        {
+            bones[i].localPosition = startPositions[i];
+            bones[i].localRotation = startRotations[i];
+        }
+
+        foreach(var body in rigidbodies)
+        {
+            body.position = body.transform.position;
+            body.rotation = body.transform.rotation;
+            if(!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+                body.WakeUp();
+            }
+        }
+
+        for(int i = 0; i < joints.Length; i++)
+        {
+            joints[i].slerpDrive = startDrives[i];
+            joints[i].targetRotation = startJointRotations[i];
+        }
+        for(int i = 0; i < syncObjects.Length; i++)
+            syncObjects[i].syncAnimation = startSync[i];
+
+        Physics.SyncTransforms();
+    }
+}

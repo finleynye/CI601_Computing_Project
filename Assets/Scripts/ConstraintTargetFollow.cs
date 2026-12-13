@@ -49,6 +49,18 @@ public class ConstraintTargetFollow : MonoBehaviour
             handJoint.connectedAnchor = transform.position;
     }
 
+    public void ResetTarget()
+    {
+        if(handJoint != null)
+        {
+            handJoint.spring = 0f;
+            handJoint.damper = 0f;
+            Destroy(handJoint);
+            handJoint = null;
+        }
+        followBone = true;
+    }
+
     void Awake()
     {
         targetRenderer = GetComponent<Renderer>();

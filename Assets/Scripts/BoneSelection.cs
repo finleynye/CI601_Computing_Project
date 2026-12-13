@@ -67,6 +67,8 @@ public class BoneSelection : MonoBehaviour
             SelectBone(null);
     }
 
+    public void ClearSelection() => SelectBone(null);
+
     void OnDestroy()
     {
         if(gizmo != null)
