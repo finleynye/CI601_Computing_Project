@@ -9,6 +9,7 @@ public class PatientReset : MonoBehaviour
     private Rigidbody[] rigidbodies;
     private ConfigurableJoint[] joints;
     private JointDrive[] startDrives;
+    private JointDrive[] startXDrives, startYZDrives;
     private Quaternion[] startJointRotations;
     private SyncPhysicsObjects[] syncObjects;
     private bool[] startSync;
@@ -28,10 +29,14 @@ public class PatientReset : MonoBehaviour
         rigidbodies = GetComponentsInChildren<Rigidbody>(true);
         joints = GetComponentsInChildren<ConfigurableJoint>(true);
         startDrives = new JointDrive[joints.Length];
+        startXDrives = new JointDrive[joints.Length];
+        startYZDrives = new JointDrive[joints.Length];
         startJointRotations = new Quaternion[joints.Length];
         for(int i = 0; i < joints.Length; i++)
         {
             startDrives[i] = joints[i].slerpDrive;
+            startXDrives[i] = joints[i].angularXDrive;
+            startYZDrives[i] = joints[i].angularYZDrive;
             startJointRotations[i] = joints[i].targetRotation;
         }
 
@@ -69,6 +74,8 @@ public class PatientReset : MonoBehaviour
         for(int i = 0; i < joints.Length; i++)
         {
             joints[i].slerpDrive = startDrives[i];
+            joints[i].angularXDrive = startXDrives[i];
+            joints[i].angularYZDrive = startYZDrives[i];
             joints[i].targetRotation = startJointRotations[i];
         }
         for(int i = 0; i < syncObjects.Length; i++)

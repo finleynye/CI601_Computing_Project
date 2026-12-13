@@ -4,7 +4,7 @@ public class ConstraintTargetFollow : MonoBehaviour
 {
     [SerializeField] private Transform ragdollBone;
     public bool followBone = true;
-    [SerializeField] private float spring = 1000f, damper = 60f;
+    [SerializeField] private float spring = 200f, damper = 15f;
     private SpringJoint handJoint;
 
     private Renderer targetRenderer;
@@ -31,6 +31,12 @@ public class ConstraintTargetFollow : MonoBehaviour
                 var drive = joint.slerpDrive;
                 drive.positionSpring = 0f;
                 joint.slerpDrive = drive;
+                drive = joint.angularXDrive;
+                drive.positionSpring = 0f;
+                joint.angularXDrive = drive;
+                drive = joint.angularYZDrive;
+                drive.positionSpring = 0f;
+                joint.angularYZDrive = drive;
             }
         }
 
