@@ -2,6 +2,8 @@ using UnityEngine;
 public class BoneRenderToggle : MonoBehaviour
 {
     private LineRenderer[] lines;
+    [SerializeField] private Transform rightArmTarget, leftArmTarget;
+    public Color selectedColour = new Color(217,2,0);
 
     void Awake()
     {

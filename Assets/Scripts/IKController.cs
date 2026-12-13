@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
@@ -5,12 +6,17 @@ public class IKController : MonoBehaviour
 {
     public Transform hipRotationTarget;
     public MultiRotationConstraint hipRotationConstraint;
+
+    public TwoBoneIKConstraint leftArmConstraint, rightArmConstraint;
     private float hipYaw;
     private float hipPitch;
 
     void Awake()
     {
         hipRotationConstraint = GetComponentInChildren<MultiRotationConstraint>();
+
+        leftArmConstraint.weight = 0f;
+        rightArmConstraint.weight = 0f;
     }
     public void RotateHips(float amount) => RotateHipsYaw(amount);
 
