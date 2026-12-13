@@ -55,7 +55,9 @@ public class ConstraintTargetFollow : MonoBehaviour
             handJoint.connectedAnchor = transform.position;
     }
 
-    public void ResetTarget()
+    public void ResetTarget() => Release();
+
+    public void Release()
     {
         if(handJoint != null)
         {

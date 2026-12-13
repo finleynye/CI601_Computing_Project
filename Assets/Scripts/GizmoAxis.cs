@@ -7,6 +7,7 @@ public class GizmoAxis : MonoBehaviour
     private InputManager inputManager;
     private Camera selectionCamera;
     private bool isDragging;
+    private ConstraintTargetFollow draggedTarget;
     private Plane dragPlane;
     private Vector3 mouseStart, targetStart;
 
@@ -18,6 +19,8 @@ public class GizmoAxis : MonoBehaviour
 
     void Update()
     {
+        if(isDragging && (!inputManager.isSelecting || selectedTarget != draggedTarget))
+            StopDragging();
         if(selectedTarget == null)
             return;
 
@@ -36,18 +39,22 @@ public class GizmoAxis : MonoBehaviour
                 mouseStart = ray.GetPoint(distance);
                 targetStart = selectedTarget.transform.position;
                 isDragging = true;
-                selectedTarget.Grab();
+                draggedTarget = selectedTarget;
+                draggedTarget.Grab();
             }
         }
 
-        if(!inputManager.isSelecting)
-            isDragging = false;
         if(isDragging && dragPlane.Raycast(ray, out float dragDistance))
-            selectedTarget.transform.position = targetStart + axis * Vector3.Dot(ray.GetPoint(dragDistance) - mouseStart, axis);
+            draggedTarget.transform.position = targetStart + axis * Vector3.Dot(ray.GetPoint(dragDistance) - mouseStart, axis);
     }
 
-    void OnDisable()
+    void OnDisable() => StopDragging();
+
+    void StopDragging()
     {
         isDragging = false;
+        if(draggedTarget != null)
+            draggedTarget.Release();
+        draggedTarget = null;
     }
 }
