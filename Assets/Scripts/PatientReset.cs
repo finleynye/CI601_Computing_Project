@@ -20,6 +20,7 @@ public class PatientReset : MonoBehaviour
         bones = GetComponentsInChildren<Transform>(true);
         startPositions = new Vector3[bones.Length];
         startRotations = new Quaternion[bones.Length];
+
         for(int i = 0; i < bones.Length; i++)
         {
             startPositions[i] = bones[i].localPosition;
@@ -32,6 +33,7 @@ public class PatientReset : MonoBehaviour
         startXDrives = new JointDrive[joints.Length];
         startYZDrives = new JointDrive[joints.Length];
         startJointRotations = new Quaternion[joints.Length];
+
         for(int i = 0; i < joints.Length; i++)
         {
             startDrives[i] = joints[i].slerpDrive;
@@ -78,6 +80,7 @@ public class PatientReset : MonoBehaviour
             joints[i].angularYZDrive = startYZDrives[i];
             joints[i].targetRotation = startJointRotations[i];
         }
+        
         for(int i = 0; i < syncObjects.Length; i++)
             syncObjects[i].syncAnimation = startSync[i];
 
