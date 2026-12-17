@@ -17,9 +17,14 @@ public class IKController : MonoBehaviour
         startHipRotation = hipRotationTarget.localRotation;
         hipRotationConstraint = GetComponentInChildren<MultiRotationConstraint>();
 
+        //with the arm weights at zero the ik hints have no say in how the elbows bend
+        if(leftArmConstraint == null || rightArmConstraint == null)
+            return;
+
         leftArmConstraint.weight = 0f;
         rightArmConstraint.weight = 0f;
     }
+
     public void RotateHips(float amount) => RotateHipsYaw(amount);
 
     public void ResetHips()
@@ -42,5 +47,5 @@ public class IKController : MonoBehaviour
     }
 
     private void ApplyHipRotation() => hipRotationTarget.localRotation = Quaternion.Euler(hipPitch, hipYaw, 0f);
-    
+
 }

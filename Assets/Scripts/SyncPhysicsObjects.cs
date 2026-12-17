@@ -16,10 +16,15 @@ public class SyncPhysicsObjects : MonoBehaviour
     {
         joint = GetComponent<ConfigurableJoint>();
         var body = GetComponent<Rigidbody>();
+
+        //sets how many passes the solver makes each physics step
+        //fixed timestep controls how often those steps happen
         body.solverIterations = solverIterations;
         body.solverVelocityIterations = solverVelocityIterations;
+
         var animator = animatedRigidbody != null ? animatedRigidbody.GetComponentInParent<Animator>() : null;
         animationRoot = animator != null ? animator.transform : null;
+
         startLocalRotation = transform.localRotation;
     }
 
@@ -32,7 +37,8 @@ public class SyncPhysicsObjects : MonoBehaviour
     {
         if(!syncAnimation)
             return;
-            
+
+        //gives the joint a rotation to aim for so the drive can apply torque whilst collisions still affect the limb
         ConfigurableJointExtensions.SetTargetRotationLocal(joint, animatedRigidbody.transform.localRotation, startLocalRotation);
     }
 }

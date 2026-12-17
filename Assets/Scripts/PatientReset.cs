@@ -23,6 +23,7 @@ public class PatientReset : MonoBehaviour
 
         for(int i = 0; i < bones.Length; i++)
         {
+            //save each bone's pose relative to its parent
             startPositions[i] = bones[i].localPosition;
             startRotations[i] = bones[i].localRotation;
         }
@@ -44,14 +45,18 @@ public class PatientReset : MonoBehaviour
 
         syncObjects = GetComponentsInChildren<SyncPhysicsObjects>(true);
         startSync = new bool[syncObjects.Length];
+
         for(int i = 0; i < syncObjects.Length; i++)
             startSync[i] = syncObjects[i].syncAnimation;
+
         targets = GetComponentsInChildren<ConstraintTargetFollow>(true);
     }
 
     public void ResetPatient()
     {
+        //release the limb before moving the patient back
         boneSelection.ClearSelection();
+
         foreach(var target in targets)
             target.ResetTarget();
 
@@ -67,6 +72,7 @@ public class PatientReset : MonoBehaviour
             body.rotation = body.transform.rotation;
             if(!body.isKinematic)
             {
+                //reset the movement and spin as well as the pose
                 body.linearVelocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
                 body.WakeUp();
@@ -75,12 +81,14 @@ public class PatientReset : MonoBehaviour
 
         for(int i = 0; i < joints.Length; i++)
         {
+            //puts back the drives and target rotations from before grabbing the limb
             joints[i].slerpDrive = startDrives[i];
             joints[i].angularXDrive = startXDrives[i];
             joints[i].angularYZDrive = startYZDrives[i];
             joints[i].targetRotation = startJointRotations[i];
         }
-        
+
+        //restore which bones follow the animation
         for(int i = 0; i < syncObjects.Length; i++)
             syncObjects[i].syncAnimation = startSync[i];
 

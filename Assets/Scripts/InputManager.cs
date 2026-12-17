@@ -45,19 +45,21 @@ public class InputManager : MonoBehaviour
     void OnLook(InputAction.CallbackContext ctx)
     {
         mouseInput = ctx.ReadValue<Vector2>();
-        Debug.Log("Mouse Input:" + mouseInput);
+
+        //THESE DEBUGS WITH THE TIMESTEP SET TO 0.01 SHOULD NOT RUN AS THEY CAUSE STUTTERING
+      //  Debug.Log("Mouse Input:" + mouseInput);
     }
 
     void OnPoint(InputAction.CallbackContext ctx)
     {
         mousePosition = ctx.ReadValue<Vector2>();
-        Debug.Log("Mouse Position:" + mousePosition);
+     //   Debug.Log("Mouse Position:" + mousePosition);
     }
 
     void OnSelect(InputAction.CallbackContext ctx)
     {
         mousePosition = mousePoint.ReadValue<Vector2>();
         isSelecting = ctx.ReadValueAsButton();
-        Debug.Log("Mouse Selection:" + isSelecting);
+      //  Debug.Log("Mouse Selection:" + isSelecting);
     }
 }

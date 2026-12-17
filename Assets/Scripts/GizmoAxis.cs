@@ -1,60 +1,46 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class GizmoAxis : MonoBehaviour
 {
-    [HideInInspector] public ConstraintTargetFollow selectedTarget;
-    private InputManager inputManager;
-    private Camera selectionCamera;
-    private bool isDragging;
-    private ConstraintTargetFollow draggedTarget;
-    private Plane dragPlane;
-    private Vector3 mouseStart, targetStart;
-
-    public void SetInput(InputManager input, Camera camera)
+    public struct Drag
     {
-        inputManager = input;
-        selectionCamera = camera;
-    }
+        private Plane dragPlane;
+        private Vector3 mouseStart, targetStart, axis;
 
-    void Update()
-    {
-        if(isDragging && (!inputManager.isSelecting || selectedTarget != draggedTarget))
-            StopDragging();
-        if(selectedTarget == null)
-            return;
-
-        Ray ray = selectionCamera.ScreenPointToRay(inputManager.mousePosition);
-        Vector3 axis = transform.up;
-        if(inputManager.SelectPressed() &&
-            (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()) &&
-            GetComponent<Collider>().Raycast(ray, out _, 15f))
+        public bool Begin(Ray ray, Vector3 cameraForward, Vector3 position, GizmoAxis arrow)
         {
-            Vector3 normal = Vector3.ProjectOnPlane(selectionCamera.transform.forward, axis);
+            //the centre handle moves freely across the camera plane
+            axis = arrow == null ? Vector3.zero : arrow.transform.up;
+            //keep the arrow in the plane as it turns towards the camera
+            Vector3 normal = arrow == null ? cameraForward : Vector3.ProjectOnPlane(cameraForward, axis);
+
+            //skip the drag if looking almost straight down the arrow
             if(normal.sqrMagnitude < 0.001f)
-                return;
-            dragPlane = new Plane(normal.normalized, selectedTarget.transform.position);
-            if(dragPlane.Raycast(ray, out float distance))
-            {
-                mouseStart = ray.GetPoint(distance);
-                targetStart = selectedTarget.transform.position;
-                isDragging = true;
-                draggedTarget = selectedTarget;
-                draggedTarget.Grab();
-            }
+                return false;
+
+            dragPlane = new Plane(normal.normalized, position);
+            //the hit gives us the depth missing from the mouse position
+            if(!dragPlane.Raycast(ray, out float distance))
+                return false;
+
+            //save both positions so grabbing the end of the arrow doesnt snap the centre to the mouse
+            mouseStart = ray.GetPoint(distance);
+            targetStart = position;
+            return true;
         }
 
-        if(isDragging && dragPlane.Raycast(ray, out float dragDistance))
-            draggedTarget.transform.position = targetStart + axis * Vector3.Dot(ray.GetPoint(dragDistance) - mouseStart, axis);
-    }
+        public bool TryPosition(Ray ray, out Vector3 position)
+        {
+            position = targetStart;
+            if(!dragPlane.Raycast(ray, out float distance))
+                return false;
 
-    void OnDisable() => StopDragging();
-
-    void StopDragging()
-    {
-        isDragging = false;
-        if(draggedTarget != null)
-            draggedTarget.Release();
-        draggedTarget = null;
+            Vector3 movement = ray.GetPoint(distance) - mouseStart;
+            //dot gives the signed distance, multiplying by the axis gives the movement vector
+            if(axis != Vector3.zero)
+                movement = axis * Vector3.Dot(movement, axis);
+            position += movement;
+            return true;
+        }
     }
 }
