@@ -7,6 +7,7 @@ public class GizmoAxis : MonoBehaviour
         private Plane dragPlane;
         private Vector3 mouseStart, targetStart, axis;
 
+        //set the drag plane and remember where the mouse and handle started
         public bool Begin(Ray ray, Vector3 cameraForward, Vector3 position, GizmoAxis arrow)
         {
             //the centre handle moves freely across the camera plane
@@ -29,6 +30,7 @@ public class GizmoAxis : MonoBehaviour
             return true;
         }
 
+        //turn the ray hit into movement along the arrow or across the plane
         public bool TryPosition(Ray ray, out Vector3 position)
         {
             position = targetStart;

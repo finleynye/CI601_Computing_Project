@@ -16,6 +16,7 @@ public class ConstraintTargetFollow : MonoBehaviour
     [SerializeField, Min(0f)] private float legSpring = 15f;
     [SerializeField, Min(0f)] private float heldLegDamper = 10f, releasedLegDamper = 3f;
 
+    //attach a spring between the limb and the handle
     public void Grab()
     {
         var body = ragdollBone.GetComponentInParent<Rigidbody>();
@@ -47,6 +48,7 @@ public class ConstraintTargetFollow : MonoBehaviour
         handJoint.minDistance = handJoint.maxDistance = 0f;
     }
 
+    //free the arm or let the knee follow the leg ik
     void SetDrives(bool guideLeg)
     {
         Transform bone = ragdollBone;
@@ -70,6 +72,7 @@ public class ConstraintTargetFollow : MonoBehaviour
         }
     }
 
+    //set the turning strength and how much the joint resists rotation
     JointDrive SetDrive(JointDrive drive, float strength, bool guideLeg)
     {
         drive.positionSpring = strength;
@@ -81,6 +84,7 @@ public class ConstraintTargetFollow : MonoBehaviour
         return drive;
     }
 
+    //stop dragging but keep the limb held for the next adjustment
     public void EndDrag()
     {
         //dont keep pulling towards a distant mouse position after letting go
@@ -90,6 +94,7 @@ public class ConstraintTargetFollow : MonoBehaviour
 
     void OnDisable() => Release();
 
+    //limit the spring stretch each physics step
     void FixedUpdate()
     {
         if(handJoint != null)
@@ -103,6 +108,7 @@ public class ConstraintTargetFollow : MonoBehaviour
 
     public void ResetTarget() => Release();
 
+    //remove the spring and let the limb settle under gravity
     public void Release()
     {
         if(handJoint != null)
@@ -135,6 +141,7 @@ public class ConstraintTargetFollow : MonoBehaviour
             return;
 
         var properties = new MaterialPropertyBlock();
+        
         targetRenderer.GetPropertyBlock(properties);
         properties.SetColor("_BaseColor", colour);
         properties.SetColor("_Color", colour);

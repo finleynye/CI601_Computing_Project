@@ -15,6 +15,7 @@ public class PatientReset : MonoBehaviour
     private bool[] startSync;
     private ConstraintTargetFollow[] targets;
 
+    //save the starting pose and joint settings before anything moves
     void Awake()
     {
         bones = GetComponentsInChildren<Transform>(true);
@@ -52,6 +53,7 @@ public class PatientReset : MonoBehaviour
         targets = GetComponentsInChildren<ConstraintTargetFollow>(true);
     }
 
+    //release the limb, restore the pose and clear movement and spin
     public void ResetPatient()
     {
         //release the limb before moving the patient back

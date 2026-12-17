@@ -23,6 +23,7 @@ public class BoneSelection : MonoBehaviour
         gizmo.SetActive(false);
     }
 
+    //tell a click, a drag and a mouse release apart
     void Update()
     {
         if(Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -68,6 +69,7 @@ public class BoneSelection : MonoBehaviour
         }
     }
 
+    //pick the centre, an arrow or a new limb
     void BeginDrag(Ray ray)
     {
         dragging = pending = false;
@@ -121,6 +123,7 @@ public class BoneSelection : MonoBehaviour
             gizmo.transform.position = selectedTarget.transform.position;
     }
 
+    //release the previous limb when the selection changes
     void SelectBone(ConstraintTargetFollow target)
     {
         if(selectedTarget != null && selectedTarget != target)

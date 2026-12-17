@@ -2,6 +2,7 @@ using UnityEngine;
 
 public static class ConfigurableJointExtensions
 {
+    //express the change from the starting pose in the joint axes
     public static void SetTargetRotationLocal(this ConfigurableJoint joint,
         Quaternion targetLocalRotation, Quaternion startLocalRotation)
     {

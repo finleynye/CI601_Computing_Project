@@ -12,6 +12,7 @@ public class SyncPhysicsObjects : MonoBehaviour
     Quaternion startLocalRotation;
     Transform animationRoot;
 
+    //set the solver passes per physics step and remember the starting rotation
     void Awake()
     {
         joint = GetComponent<ConfigurableJoint>();
@@ -33,6 +34,7 @@ public class SyncPhysicsObjects : MonoBehaviour
         UpdateJointFromAnimation();
     }
 
+    //give the drive a target angle so collisions can still affect the limb
     public void UpdateJointFromAnimation()
     {
         if(!syncAnimation)
